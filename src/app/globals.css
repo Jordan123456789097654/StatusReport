@@ -1,78 +1,84 @@
 @import "tailwindcss";
 
-/* Dark mode is toggled with a `dark` class on <html> (next-themes). */
-@custom-variant dark (&:where(.dark, .dark *));
+/* Theme is set by next-themes as data-theme on <html> (light | dark). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ── Design tokens ─────────────────────────────────────────────────────────
-   Light is the default; .dark overrides. Status colors keep their meaning in
-   both: green = operational, amber = degraded, red = outage, blue = maintenance. */
+/* ── Design tokens (web-ui-style §2) ───────────────────────────────────────
+   Bare RGB triples so each colour can take an alpha: rgb(var(--ink) / 0.5).
+   Accent is near-black: the single primary action on every screen.
+   Status colours keep their meaning in both themes. */
 :root {
-  --bg: #fafaf9;
-  --card: #ffffff;
-  --card-2: #f5f5f3;
-  --card-3: #ebebe8;
-  --line: rgba(10, 10, 10, 0.08);
-  --line-strong: rgba(10, 10, 10, 0.15);
-  --fg: #0a0a0a;
-  --muted: #5f5f5a;
-  --dim: #8e8e88;
-  --up: #16a34a;
-  --down: #dc2626;
-  --warn: #d97706;
-  --maint: #2563eb;
-  --shadow-card: 0 1px 2px rgba(10, 10, 10, 0.04), 0 8px 24px -12px rgba(10, 10, 10, 0.1);
-  --shadow-pop: 0 12px 40px -12px rgba(10, 10, 10, 0.25);
+  --canvas: 250 250 250;
+  --surface: 255 255 255;
+  --muted: 244 244 245;
+  --raised: 231 231 234;
+  --line: 228 228 231;
+  --line-strong: 212 212 216;
+  --ink: 9 9 11;
+  --soft: 82 82 91;
+  --accent: 9 9 11;
+  --accent-fg: 250 250 250;
+  --status-up: 22 163 74;
+  --status-down: 220 38 38;
+  --status-warn: 217 119 6;
+  --status-maint: 37 99 235;
+  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.04), 0 8px 24px -12px rgba(9, 9, 11, 0.1);
+  --shadow-pop: 0 12px 40px -12px rgba(9, 9, 11, 0.25);
   color-scheme: light;
 }
 
-.dark {
-  --bg: #09090b;
-  --card: #111113;
-  --card-2: #18181b;
-  --card-3: #222226;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.15);
-  --fg: #fafafa;
-  --muted: #a1a1aa;
-  --dim: #71717a;
-  --up: #22c55e;
-  --down: #ef4444;
-  --warn: #f59e0b;
-  --maint: #3b82f6;
+:root[data-theme="dark"] {
+  --canvas: 9 9 11;
+  --surface: 17 17 19;
+  --muted: 24 24 27;
+  --raised: 39 39 42;
+  --line: 39 39 42;
+  --line-strong: 63 63 70;
+  --ink: 250 250 250;
+  --soft: 161 161 170;
+  --accent: 250 250 250;
+  --accent-fg: 9 9 11;
+  --status-up: 34 197 94;
+  --status-down: 239 68 68;
+  --status-warn: 245 158 11;
+  --status-maint: 59 130 246;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
   --shadow-pop: 0 12px 40px -12px rgba(0, 0, 0, 0.7);
   color-scheme: dark;
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-card: var(--card);
-  --color-card-2: var(--card-2);
-  --color-card-3: var(--card-3);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-dim: var(--dim);
-  --color-up: var(--up);
-  --color-down: var(--down);
-  --color-warn: var(--warn);
-  --color-maint: var(--maint);
-  --color-brand: var(--fg);
+  --color-bg: rgb(var(--canvas));
+  --color-card: rgb(var(--surface));
+  --color-card-2: rgb(var(--muted));
+  --color-card-3: rgb(var(--raised));
+  --color-line: rgb(var(--line));
+  --color-line-strong: rgb(var(--line-strong));
+  --color-fg: rgb(var(--ink));
+  --color-muted: rgb(var(--soft));
+  --color-dim: rgb(var(--soft) / 0.75);
+  --color-accent: rgb(var(--accent));
+  --color-accent-fg: rgb(var(--accent-fg));
+  --color-up: rgb(var(--status-up));
+  --color-down: rgb(var(--status-down));
+  --color-warn: rgb(var(--status-warn));
+  --color-maint: rgb(var(--status-maint));
+  --color-brand: rgb(var(--ink));
   --shadow-card: var(--shadow-card);
   --shadow-pop: var(--shadow-pop);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
-  --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade-in: fade-in 0.3s ease-out both;
-  --animate-pop: pop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Durations per §7: 150ms hover/focus, 200ms menus, 250-300ms dialogs and pages. */
+  --animate-fade-up: fade-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-in: fade-in 0.2s ease-in-out both;
+  --animate-pop: pop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-shimmer: shimmer 1.6s linear infinite;
 }
 
 html,
 body {
-  background: var(--bg);
-  color: var(--fg);
+  background: rgb(var(--canvas));
+  color: rgb(var(--ink));
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -81,17 +87,17 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--fg) 18%, transparent);
+  background: rgb(var(--ink) / 0.18);
 }
 :focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--fg) 55%, transparent);
+  outline: 2px solid rgb(var(--accent) / 0.7);
   outline-offset: 2px;
   border-radius: 6px;
 }
 
-/* ── Motion ────────────────────────────────────────────────────────────── */
+/* ── Motion (web-ui-style §7). Opacity and transform only; reduced motion removes it. ── */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes fade-in {
@@ -99,7 +105,7 @@ body {
   to { opacity: 1; }
 }
 @keyframes pop {
-  from { opacity: 0; transform: scale(0.96) translateY(4px); }
+  from { opacity: 0; transform: scale(0.98) translateY(4px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes shimmer {
@@ -108,7 +114,7 @@ body {
 }
 @keyframes sr-pulse {
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); }
-  70% { box-shadow: 0 0 0 7px transparent; }
+  70% { box-shadow: 0 0 0 6px transparent; }
   100% { box-shadow: 0 0 0 0 transparent; }
 }
 @keyframes bar-grow {
@@ -116,9 +122,9 @@ body {
   to { transform: scaleY(1); }
 }
 .sr-pulse { animation: sr-pulse 2s infinite; }
-.sr-bar { transform-origin: bottom; animation: bar-grow 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sr-bar { transform-origin: bottom; animation: bar-grow 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .skeleton {
-  background: linear-gradient(90deg, var(--card-2) 25%, var(--card-3) 37%, var(--card-2) 63%);
+  background: linear-gradient(90deg, rgb(var(--muted)) 25%, rgb(var(--raised)) 37%, rgb(var(--muted)) 63%);
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
   border-radius: 8px;
@@ -138,32 +144,32 @@ body {
 .prose-sr h4, .prose-sr h5 { font-size: 0.95rem; font-weight: 600; margin: 0.8rem 0 0.3rem; }
 .prose-sr ul { list-style: disc; padding-left: 1.25rem; margin: 0.4rem 0; }
 .prose-sr ol { list-style: decimal; padding-left: 1.25rem; margin: 0.4rem 0; }
-.prose-sr code { font-family: var(--font-mono); font-size: 0.85em; background: var(--card-3); padding: 0.1rem 0.3rem; border-radius: 4px; }
-.prose-sr pre { background: var(--card-2); padding: 0.75rem; border-radius: 8px; overflow-x: auto; margin: 0.5rem 0; }
+.prose-sr code { font-family: var(--font-mono); font-size: 0.85em; background: rgb(var(--raised)); padding: 0.1rem 0.3rem; border-radius: 4px; }
+.prose-sr pre { background: rgb(var(--muted)); padding: 0.75rem; border-radius: 8px; overflow-x: auto; margin: 0.5rem 0; }
 .prose-sr pre code { background: none; padding: 0; }
 .prose-sr a { text-decoration: underline; text-underline-offset: 2px; }
 
-/* ── Inputs ────────────────────────────────────────────────────────────── */
+/* ── Inputs (web-ui-style §8.2) ───────────────────────────────────────── */
 .sr-input {
   width: 100%;
-  background: var(--card);
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--line-strong));
+  border-radius: 6px;
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
-  color: var(--fg);
+  color: rgb(var(--ink));
   outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
-.sr-input:hover { border-color: color-mix(in srgb, var(--fg) 30%, transparent); }
+.sr-input:hover { border-color: rgb(var(--soft) / 0.5); }
 .sr-input:focus {
-  border-color: var(--fg);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 12%, transparent);
+  border-color: rgb(var(--accent));
+  box-shadow: 0 0 0 3px rgb(var(--accent) / 0.12);
 }
-.sr-input::placeholder { color: var(--dim); }
+.sr-input::placeholder { color: rgb(var(--soft) / 0.7); }
 select.sr-input {
   appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, var(--dim) 50%), linear-gradient(135deg, var(--dim) 50%, transparent 50%);
+  background-image: linear-gradient(45deg, transparent 50%, rgb(var(--soft)) 50%), linear-gradient(135deg, rgb(var(--soft)) 50%, transparent 50%);
   background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%;
   background-size: 5px 5px;
   background-repeat: no-repeat;
@@ -171,4 +177,4 @@ select.sr-input {
 }
 
 .sr-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
-.sr-scroll::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--fg) 14%, transparent); border-radius: 8px; }
+.sr-scroll::-webkit-scrollbar-thumb { background: rgb(var(--ink) / 0.14); border-radius: 8px; }

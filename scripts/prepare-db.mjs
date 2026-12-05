@@ -21,7 +21,8 @@ function loadDotEnv() {
 loadDotEnv();
 
 const url = process.env.DATABASE_URL || "file:../data/statusreport.db";
-const provider = /^postgres(ql)?:\/\//i.test(url) ? "postgresql" : "sqlite";
+// DATABASE_PROVIDER lets a build pick the provider without the database URL (Railway's Docker build).
+const provider = process.env.DATABASE_PROVIDER || (/^postgres(ql)?:\/\//i.test(url) ? "postgresql" : "sqlite");
 const directUrl = provider === "postgresql" && process.env.DIRECT_URL;
 
 const block = [

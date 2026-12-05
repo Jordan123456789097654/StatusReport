@@ -1,5 +1,5 @@
 // Floating corner status widget for any website:
-//   <script src="https://statusreport.roleflow.site/widget.js" data-page="acme" async></script>
+//   <script src="https://statusreport.onboardops.org/widget.js" data-page="acme" async></script>
 import { env } from "@/lib/env";
 
 export const dynamic = "force-static";

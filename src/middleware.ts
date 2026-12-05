@@ -1,6 +1,6 @@
 // Host-based router.
-//  • statusreport.roleflow.site (and APP_HOSTS, localhost) → the main platform.
-//  • Any other Host → a customer's custom domain (CNAME → statuspage.statusreport.roleflow.site).
+//  • statusreport.onboardops.org (and APP_HOSTS, localhost) → the main platform.
+//  • Any other Host → a customer's custom domain (CNAME → statuspage.statusreport.onboardops.org).
 //    The request is rewritten to /s/@{host}{path}; the page looks up the *verified* domain.
 //
 // The x-sr-domain header is set only here, after stripping any client-supplied copy, so pages can
@@ -15,7 +15,7 @@ const APP_HOSTS = new Set(
     "127.0.0.1",
     "[::1]",
     // The production address and Vercel's own deployment URLs always count as the app, never as a customer domain.
-    "statusreport.roleflow.site",
+    "statusreport.onboardops.org",
     process.env.VERCEL_URL,
     process.env.VERCEL_BRANCH_URL,
     process.env.VERCEL_PROJECT_PRODUCTION_URL,

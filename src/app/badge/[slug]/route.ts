@@ -1,4 +1,4 @@
-// Live SVG status badge:  ![Status](https://statusreport.roleflow.site/badge/acme.svg)
+// Live SVG status badge:  ![Status](https://statusreport.onboardops.org/badge/acme.svg)
 // Options: ?component=<id>  ?label=uptime  ?style=flat|pill  ?metric=status|uptime
 import { escapeHtml } from "@/lib/markdown";
 import { loadPublic } from "@/lib/publicroute";

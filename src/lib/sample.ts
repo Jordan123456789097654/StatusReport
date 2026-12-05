@@ -53,7 +53,7 @@ export function sampleViewData(): ViewData {
   return {
     pageId: "demo",
     slug: "demo",
-    baseUrl: "https://statusreport.roleflow.site/s/demo",
+    baseUrl: "https://statusreport.onboardops.org/s/demo",
     overall: "operational",
     sections: [{ id: "main", name: "", collapsed: false, status: "operational", components: comps }],
     activeIncidents: [],

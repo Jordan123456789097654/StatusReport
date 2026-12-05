@@ -37,7 +37,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
             </div>
           ))}
         </div>
-        <div style={{ display: "flex", marginTop: "auto", fontSize: 22, color: "#5E6372" }}>statusreport.roleflow.site</div>
+        <div style={{ display: "flex", marginTop: "auto", fontSize: 22, color: "#5E6372" }}>statusreport.onboardops.org</div>
       </div>
     ),
     { width: 1200, height: 630, headers: { "cache-control": "public, max-age=120" } },

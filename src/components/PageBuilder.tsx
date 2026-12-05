@@ -270,7 +270,7 @@ export function PageBuilder({
                 <Textarea rows={7} value={s.customCss} onChange={(e) => set("customCss", e.target.value)} placeholder={".sr-page { --sr-accent: #ff4f00; }"} />
               </Field>
               <p className="rounded-md border border-warn/30 bg-warn/10 px-3 py-2 text-xs text-warn">
-                Custom HTML and scripts below run only on your verified custom domain, never on the shared statusreport.roleflow.site origin.
+                Custom HTML and scripts below run only on your verified custom domain, never on the shared statusreport.onboardops.org origin.
               </p>
               <Field label="<head> tags / analytics">
                 <Textarea rows={4} value={s.customHead} onChange={(e) => set("customHead", e.target.value)} placeholder="<script defer data-domain=… src=…></script>" />

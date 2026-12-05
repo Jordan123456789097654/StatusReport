@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || (process.env.VERCEL ? "https://statusreport.roleflow.site" : "http://localhost:3000")),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || (process.env.VERCEL ? "https://statusreport.onboardops.org" : "http://localhost:3000")),
   title: { default: "StatusReport: know before your users do", template: "%s · StatusReport" },
   description: "Free, open-source uptime monitoring, incident management, on-call and beautiful status pages. No limits, no paywalls.",
 };

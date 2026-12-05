@@ -1,7 +1,7 @@
 # StatusReport
 
 Free, open-source, self-hostable uptime monitoring, incident management, on-call and status pages.
-No paywalls, no monitor or user limits. Intended address: `https://statusreport.roleflow.site`.
+No paywalls, no monitor or user limits. Intended address: `https://statusreport.onboardops.org`.
 
 ## Run it on your own machine (laptop or server)
 
@@ -20,18 +20,18 @@ For development with hot reload, run `npm run dev` and `npm run worker` in two t
 
 The dashboard shows a warning banner whenever no worker has checked in for two minutes.
 
-### Making it reachable at statusreport.roleflow.site
+### Making it reachable at statusreport.onboardops.org
 
 A laptop is normally behind a home router, so you need a way to publish it. The simplest free option is a
 **Cloudflare Tunnel** (no open ports, HTTPS included):
 
 1. Put `roleflow.site` on Cloudflare (DNS), then install `cloudflared`.
 2. `cloudflared tunnel login`, `cloudflared tunnel create statusreport`
-3. Route the hostname: `cloudflared tunnel route dns statusreport statusreport.roleflow.site`
+3. Route the hostname: `cloudflared tunnel route dns statusreport statusreport.onboardops.org`
 4. Run it: `cloudflared tunnel run --url http://localhost:3000 statusreport`
-5. In `.env` set `NEXT_PUBLIC_APP_URL=https://statusreport.roleflow.site` and `TRUST_PROXY=true`, then `npm run build` again.
+5. In `.env` set `NEXT_PUBLIC_APP_URL=https://statusreport.onboardops.org` and `TRUST_PROXY=true`, then `npm run build` again.
 
-Customer custom domains (CNAME to `statuspage.statusreport.roleflow.site`) need that hostname to terminate TLS for
+Customer custom domains (CNAME to `statuspage.statusreport.onboardops.org`) need that hostname to terminate TLS for
 *any* customer domain. A plain tunnel can't do that. Use Caddy with on-demand TLS (it asks
 `/api/internal/tls-ask` before issuing a certificate) on a machine with a public IP and ports 80/443 forwarded, or
 Cloudflare for SaaS custom hostnames.
@@ -47,34 +47,33 @@ Monitoring only works while the machine is on and online, so:
   simultaneous failures after a connectivity drop with suspicion.
 - Keep `BLOCK_PRIVATE_TARGETS=true` so other users can't make the worker probe devices on your home network.
 
-## Hosting on Vercel + Neon (checker on your laptop)
+## Hosting on Railway (recommended)
 
-Vercel can't run the check worker (it needs a long-running process), so split the work:
+Railway runs the website, the checker and the database connection as always-on services, so nothing depends on
+your laptop being on. The repo includes `Dockerfile` and `railway.json`.
 
-- **Vercel** serves the website, dashboard, status pages and API. **Neon** stores the data.
-- **Your laptop** runs only the worker, pointed at the same Neon database.
+**One-time setup**
 
-1. Create a Neon project. Copy the *pooled* and *direct* connection strings.
-2. Push this repo to GitHub, then import it in Vercel.
-3. In Vercel → Settings → Environment Variables set: `DATABASE_URL` (pooled), `DIRECT_URL` (direct),
-   `AUTH_SECRET`, `NEXT_PUBLIC_APP_URL=https://statusreport.roleflow.site`, `TRUST_PROXY=true`,
-   `DB_PUSH_ON_BUILD=true` (creates the tables on the first deploy).
-4. Add `statusreport.roleflow.site` under Vercel → Settings → Domains and follow its DNS instructions.
-5. For customer custom domains also set `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID` (and `VERCEL_TEAM_ID` for team
-   accounts). Saving a domain then registers it with Vercel for SSL. Point `statuspage.statusreport.roleflow.site`
-   at `cname.vercel-dns.com`.
-6. On the laptop, use a `.env` with the **same** `DATABASE_URL`, `DIRECT_URL` and `AUTH_SECRET`, then run
-   `npm run worker` (not `serve`).
+1. Create a Neon project and copy its pooled and direct connection strings.
+2. In Railway: New Project → Deploy from GitHub repo → `statusreport`. This creates the **web** service.
+3. Web service → Variables, add:
+   - `DATABASE_URL` (Neon pooled string), `DIRECT_URL` (Neon direct string)
+   - `AUTH_SECRET` (long random string), `NEXT_PUBLIC_APP_URL` (`https://statusreport.onboardops.org`)
+   - `TRUST_PROXY=true`, `SAAS_MODE=true`
+4. Web service → Settings → Networking → add custom domain `statusreport.onboardops.org`, then add the CNAME Railway shows you at Cloudflare (DNS only).
+5. Add a second service from the same repo for the **checker**: New → GitHub Repo → `statusreport`. Give it the same variables as step 3 plus `WORKER_REGION=railway`, and under Settings → Deploy set the **custom start command** to `npx tsx --env-file-if-exists=.env worker/index.ts`.
+6. The web service creates the tables on start (`prisma db push`). Visit the site, register, then run `npm run db:seed-status` locally (or use Railway's shell) to create the `/status` page.
 
-The dashboard warns when no worker has checked in for two minutes. While the laptop is off, status pages stay
-online but show the last known state, and nothing is checked or alerted.
+**Notes**
+- Customer custom domains (CNAME to `statuspage.statusreport.onboardops.org`) must be added to the web service in Railway. Railway can also be called from the API; that's not wired up yet.
+- The checker on Railway replaces the laptop worker. You can still run `npm run worker` locally for testing, but don't run both against the same monitors.
 
 ## Architecture
 
 | Piece | Where | Notes |
 | --- | --- | --- |
 | Web app & dashboard | `src/app` (Next.js App Router) | Server actions for every mutation |
-| Host router | `src/middleware.ts` | `statusreport.roleflow.site` → platform; any other Host → that customer's status page |
+| Host router | `src/middleware.ts` | `statusreport.onboardops.org` → platform; any other Host → that customer's status page |
 | Check worker | `worker/index.ts` | Scheduler, sub-minute checks, confirmation logic, retention, snapshots, escalations, domain verification |
 | Check engine | `src/lib/monitoring` | HTTP(S) with DNS/TCP/TLS/TTFB breakdown, TCP, UDP, ping, DNS drift, SSL, RDAP domain expiry, keyword & JSONPath assertions |
 | Incident engine | `src/lib/monitoring/engine.ts` | N consecutive failures across M regions → incident; cascading failures grouped; auto-resolve |
@@ -93,7 +92,7 @@ match `DATABASE_URL`, so just change the URL and re-run one of them.
 ### Custom domains
 
 1. In a status page, open **Custom domain** and enter e.g. `status.example.com`.
-2. Add a CNAME record: host `status.example.com` → target `statuspage.statusreport.roleflow.site`.
+2. Add a CNAME record: host `status.example.com` → target `statuspage.statusreport.onboardops.org`.
 3. The worker re-checks DNS until it resolves. Caddy's on-demand TLS can call `GET /api/internal/tls-ask?domain=…` to issue certificates only for verified domains.
 
 Custom HTML and JavaScript on status pages run only on verified custom domains, never on the shared app origin.

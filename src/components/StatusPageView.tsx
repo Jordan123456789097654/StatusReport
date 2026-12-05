@@ -238,7 +238,7 @@ export function StatusPageView({
         <footer className="flex flex-wrap items-center justify-between gap-3 pt-4 text-xs" style={{ color: "var(--sr-muted)" }}>
           <span>
             {s.lastUpdated} {fmt(data.generatedAt)} · {s.poweredBy}{" "}
-            <a href="https://statusreport.roleflow.site" className="underline underline-offset-2">
+            <a href="https://statusreport.onboardops.org" className="underline underline-offset-2">
               StatusReport
             </a>
           </span>

@@ -10,7 +10,7 @@ export function Screenshot({ name, alt, priority = false, className = "" }: { na
         <span className="h-2.5 w-2.5 rounded-full bg-fg/15" />
         <span className="h-2.5 w-2.5 rounded-full bg-fg/15" />
         <span className="h-2.5 w-2.5 rounded-full bg-fg/15" />
-        <span className="ml-3 truncate font-mono text-[11px] text-dim">statusreport.roleflow.site</span>
+        <span className="ml-3 truncate font-mono text-[11px] text-dim">statusreport.onboardops.org</span>
       </div>
       <Image src={`/screenshots/${name}-light.webp`} {...common} className={`${common.className} dark:hidden`} />
       <Image src={`/screenshots/${name}-dark.webp`} {...common} className={`${common.className} hidden dark:block`} />

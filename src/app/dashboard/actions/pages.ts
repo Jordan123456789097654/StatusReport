@@ -7,7 +7,7 @@ import { requireWorkspace, uniqueSlug } from "@/lib/auth";
 import { hashPassword } from "@/lib/crypto";
 import { db } from "@/lib/db";
 import { normalizeDomain, validateDomain, verifyPageDomain } from "@/lib/domains";
-import { addProjectDomain, removeProjectDomain } from "@/lib/vercel";
+import { addProjectDomain, removeProjectDomain } from "@/lib/railway";
 import { bool, flash, optStr, str } from "@/lib/forms";
 import type { Block } from "@/lib/blocks";
 import type { BarConfig } from "@/lib/blocks";

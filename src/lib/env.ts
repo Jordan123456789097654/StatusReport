@@ -1,13 +1,13 @@
 // Central, typed access to environment configuration. Safe to import from the worker.
 const bool = (v: string | undefined, d: boolean) => (v === undefined || v === "" ? d : v === "true" || v === "1");
 
-const appUrl = (process.env.NEXT_PUBLIC_APP_URL || (process.env.VERCEL ? "https://statusreport.roleflow.site" : "http://localhost:3000")).replace(/\/+$/, "");
+const appUrl = (process.env.NEXT_PUBLIC_APP_URL || (process.env.VERCEL ? "https://statusreport.onboardops.org" : "http://localhost:3000")).replace(/\/+$/, "");
 
 export const env = {
   appUrl,
   appHost: new URL(appUrl).host.toLowerCase(),
   extraAppHosts: (process.env.APP_HOSTS || "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean),
-  cnameTarget: (process.env.CNAME_TARGET || "statuspage.statusreport.roleflow.site").toLowerCase(),
+  cnameTarget: (process.env.CNAME_TARGET || "statuspage.statusreport.onboardops.org").toLowerCase(),
   secret: process.env.AUTH_SECRET || "dev-insecure-secret-change-me",
   saasMode: bool(process.env.SAAS_MODE, true),
   allowCustomJsOnAppHost: bool(process.env.ALLOW_CUSTOM_JS_ON_APP_HOST, false),

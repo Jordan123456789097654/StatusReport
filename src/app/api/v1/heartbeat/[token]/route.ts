@@ -1,5 +1,5 @@
 // Heartbeat / cron check-in endpoint.
-//   curl -fsS https://statusreport.roleflow.site/api/v1/heartbeat/<token>
+//   curl -fsS https://statusreport.onboardops.org/api/v1/heartbeat/<token>
 //   curl -fsS "https://…/api/v1/heartbeat/<token>?status=fail&message=backup+failed"
 import { db } from "@/lib/db";
 import { recordHeartbeat } from "@/lib/monitoring/engine";

@@ -18,7 +18,7 @@ export default async function StatusPagesList() {
   });
   return (
     <>
-      <PageHeader title="Status pages" description="Fully white-label public pages on statusreport.roleflow.site/s/… or your own domain." />
+      <PageHeader title="Status pages" description="Fully white-label public pages on statusreport.onboardops.org/s/… or your own domain." />
       <Card className="mb-6">
         <CardHeader title="Create a status page" description="All your monitors are added as components. Fine-tune them afterwards." />
         <form action={createStatusPage} className="grid items-end gap-4 p-5 sm:grid-cols-[1fr_1fr_auto]">

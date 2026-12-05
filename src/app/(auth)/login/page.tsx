@@ -28,6 +28,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           Sign in
         </Button>
       </form>
+      <p className="mt-4 text-center text-sm">
+        <Link href="/forgot" className="text-muted underline underline-offset-2 hover:text-fg">
+          Forgot your password?
+        </Link>
+      </p>
       <p className="mt-6 text-center text-sm text-muted">
         No account?{" "}
         <Link href="/register" className="text-fg underline underline-offset-2">

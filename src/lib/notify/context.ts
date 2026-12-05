@@ -35,7 +35,7 @@ export function prefixFromName(name: string): string {
 export type SampleOptions = { company?: string; prefix?: string; number?: number };
 
 /** Sample data for template previews, "Send test payload" and the sandbox. IDs follow the company's real prefix. */
-export function sampleContext(kind: NotifyKind = "down", appUrl = "https://statusreport.roleflow.site", opts: SampleOptions = {}): NotifyContext {
+export function sampleContext(kind: NotifyKind = "down", appUrl = "https://statusreport.onboardops.org", opts: SampleOptions = {}): NotifyContext {
   const company = opts.company || "Acme";
   const number = opts.number ?? 42;
   const prefix = opts.prefix || prefixFromName(company);

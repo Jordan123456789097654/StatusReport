@@ -21,7 +21,7 @@ type RawResponse =
     }
   | { ok: false; error: string; timings: Timings; total: number };
 
-const USER_AGENT = "StatusReport-Monitor/1.0 (+https://statusreport.roleflow.site)";
+const USER_AGENT = "StatusReport-Monitor/1.0 (+https://statusreport.onboardops.org)";
 
 function buildRequest(m: MonitorRow): { headers: Record<string, string>; body?: string } {
   const headers: Record<string, string> = { "user-agent": USER_AGENT, accept: "*/*", ...json<Record<string, string>>(m.headers, {}) };
